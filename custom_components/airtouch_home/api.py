@@ -112,10 +112,29 @@ class AirTouchCloud:
             raise AirTouchAuthError("mqttToken/mqttSignature not available")
 
     def renew(self) -> None:
-        """Refresh the access token (Cognito tokens expire ~1h)."""
-        assert self._cog is not None
-        self._cog.renew_access_token()
-        self._capture_tokens()
+        """Refresh the access token, falling back to a full re-login.
+
+        Cognito access tokens expire ~1h. Normally ``renew_access_token()``
+        swaps them using the refresh token, but the refresh token itself can
+        become invalid -- it expires, is revoked, or is superseded when the
+        same account logs in from another client. When that happens Cognito
+        raises ``NotAuthorizedException`` ("Invalid Refresh Token"); retrying
+        the dead refresh token can never succeed, so fall back to a fresh SRP
+        login (which mints a brand-new refresh token) and let the integration
+        self-heal instead of marking every entity unavailable until a restart.
+        """
+        try:
+            if self._cog is None:
+                raise AirTouchAuthError("not logged in")
+            self._cog.renew_access_token()
+            self._capture_tokens()
+        except AirTouchError:
+            raise
+        except Exception as err:  # noqa: BLE001  refresh token rejected/expired
+            _LOGGER.warning(
+                "token refresh failed (%s); performing a full re-login", err
+            )
+            self.login()
 
     # ------------------------------------------------------------------ REST
     def _api_get(self, path: str) -> dict:
