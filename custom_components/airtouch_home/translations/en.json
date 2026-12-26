@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AirTouch Home",
+        "description": "Sign in with your AirTouch Home account (the same email and password you use in the AirTouch Home app).",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "device_id": "Console serial (optional \u2013 auto-detected)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password.",
+      "cannot_connect": "Could not reach the AirTouch cloud. Try again shortly.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This AirTouch console is already configured."
+    }
+  }
+}
