@@ -62,8 +62,11 @@ installed automatically by Home Assistant.
   the hub reports.
 - Your password is only ever sent to AWS Cognito; it is stored by Home Assistant in the
   config entry like any other cloud integration and is never logged by this code.
+- "Polyaire" and "AirTouch" and their logos are trademarks of Polyaire Pty Ltd. The icon
+  bundled in `custom_components/airtouch_home/brand/` is used only to identify the product
+  this integration works with, not to imply any affiliation or endorsement.
 
 ## Status
 
 Protocol verified end-to-end against a live console (reads, live push, and control-apply
-all confirmed). Version 0.1.0.
+all confirmed). Version 0.1.2.
